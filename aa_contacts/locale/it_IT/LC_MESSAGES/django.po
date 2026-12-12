@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-21 15:02+0200\n"
+"POT-Creation-Date: 2026-12-12 19:05+0100\n"
 "PO-Revision-Date: 2024-10-08 06:37+0000\n"
 "Last-Translator: Matteo Ghia, 2025\n"
 "Language-Team: Italian (Italy) (https://app.transifex.com/alliance-auth/"
@@ -37,7 +37,7 @@ msgstr "Il personaggio non è in un'alleanza"
 msgid "%(alliance)s has a token already"
 msgstr "%(alliance)s ha già un token"
 
-#: aa_contacts/charlink_hook.py:54
+#: aa_contacts/charlink_hook.py:56
 #, python-format
 msgid "%(corporation)s has a token already"
 msgstr "%(corporation)s ha già un token"
@@ -54,11 +54,11 @@ msgstr "I contatti della tua alleanza stanno già venendo tracciati."
 msgid "Alliance contacts are now being tracked."
 msgstr "I contatti della tua alleanza stanno ora venendo tracciati."
 
-#: aa_contacts/views.py:78
+#: aa_contacts/views.py:80
 msgid "Corporation contacts for your corporation are already being tracked."
 msgstr "I contatti della tua corporazione stanno già venendo tracciati."
 
-#: aa_contacts/views.py:85
+#: aa_contacts/views.py:89
 msgid "Corporation contacts are now being tracked."
 msgstr "I contatti della tua corporazione stanno ora venendo tracciati."
 

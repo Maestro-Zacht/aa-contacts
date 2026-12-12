@@ -1,9 +1,10 @@
 import { type UseMutationResult } from "@tanstack/react-query";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Badge, Button, FloatingLabel, Form, InputGroup, Modal } from "react-bootstrap";
 import { useTranslation } from "react-i18next";
 
 import type { components } from "../../api/Schema";
+import TooltipComponent from "../TooltipComponent";
 import CopyButton from "./CopyButton";
 
 type ServerLinkSchema = components["schemas"]["ServerLinkSchema"];
@@ -65,6 +66,7 @@ interface ServerLinkModalProps {
 // existing link as a badge that opens in read-only view mode.
 export default function ServerLinkModal({ link, contactPk, canManage, createMutation, updateMutation, deleteMutation }: ServerLinkModalProps) {
     const { t } = useTranslation();
+    const tooltipId = useId();
     const [showModal, setShowModal] = useState(false);
     // Start in edit mode only when creating (no existing link to view).
     const [editing, setEditing] = useState(link === undefined);
@@ -155,9 +157,11 @@ export default function ServerLinkModal({ link, contactPk, canManage, createMuta
                     {link.name}
                 </Badge>
             ) : (
-                <Badge bg="secondary" className="me-1" role="button" title={t("server_link.add")} onClick={() => setShowModal(true)}>
-                    <i className="fa-solid fa-plus"></i>
-                </Badge>
+                <TooltipComponent id={`${tooltipId}-add`} text={t("server_link.add")}>
+                    <Badge bg="secondary" className="me-1" role="button" aria-label={t("server_link.add")} onClick={() => setShowModal(true)}>
+                        <i className="fa-solid fa-plus"></i>
+                    </Badge>
+                </TooltipComponent>
             )}
 
             <Modal show={showModal} onHide={handleClose} backdrop="static">
@@ -186,14 +190,16 @@ export default function ServerLinkModal({ link, contactPk, canManage, createMuta
                                             value={link.password}
                                             readOnly
                                         />
-                                        <Button
-                                            variant="outline-secondary"
-                                            size="sm"
-                                            title={showPassword ? t("server_link.hide") : t("server_link.reveal")}
-                                            onClick={() => setShowPassword((prev) => !prev)}
-                                        >
-                                            <i className={showPassword ? "fa-solid fa-eye-slash" : "fa-solid fa-eye"}></i>
-                                        </Button>
+                                        <TooltipComponent id={`${tooltipId}-password`} text={showPassword ? t("server_link.hide") : t("server_link.reveal")}>
+                                            <Button
+                                                variant="outline-secondary"
+                                                size="sm"
+                                                aria-label={showPassword ? t("server_link.hide") : t("server_link.reveal")}
+                                                onClick={() => setShowPassword((prev) => !prev)}
+                                            >
+                                                <i className={showPassword ? "fa-solid fa-eye-slash" : "fa-solid fa-eye"}></i>
+                                            </Button>
+                                        </TooltipComponent>
                                         <CopyButton value={link.password} />
                                     </InputGroup>
                                 </Form.Group>

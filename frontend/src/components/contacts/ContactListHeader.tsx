@@ -17,11 +17,12 @@ interface HeaderProps {
     entityId: number;
     name: string;
     lastUpdate: string;
+    hasToken: boolean;
     updateFn: (entityId: number) => Promise<void>;
     invalidateQueries: () => Promise<void>;
 }
 
-function Header({ entityId, name, lastUpdate, updateFn, invalidateQueries }: HeaderProps) {
+function Header({ entityId, name, lastUpdate, hasToken, updateFn, invalidateQueries }: HeaderProps) {
     const [updateSuccess, setUpdateSuccess] = useState<null | boolean>(null);
     const { t } = useTranslation();
     const mutation = useMutation({
@@ -68,11 +69,21 @@ function Header({ entityId, name, lastUpdate, updateFn, invalidateQueries }: Hea
                                         </Card.Text>
                                     </Col>
                                 </Row>
+                                {!hasToken &&
+                                    <Row>
+                                        <Col>
+                                            <Card.Text className="text-warning-emphasis mt-2">
+                                                <i className="fa-solid fa-triangle-exclamation me-1" aria-hidden="true"></i>
+                                                {t("token_missing")}
+                                            </Card.Text>
+                                        </Col>
+                                    </Row>
+                                }
                                 <Button
                                     variant={mutation.isError || updateSuccess === false ? "danger" : updateSuccess === true ? "success" : "primary"}
                                     className="mt-4"
                                     onClick={handleUpdate}
-                                    disabled={mutation.isPending || updateSuccess !== null}
+                                    disabled={!hasToken || mutation.isPending || updateSuccess !== null}
                                 >
                                     {mutation.isPending ? <Loading />
                                         : updateSuccess === false ? <i className="fa-solid fa-x"></i>
@@ -116,6 +127,7 @@ export function AllianceHeader({ allianceId }: { allianceId: number }) {
                     entityId={allianceId}
                     name={data?.alliance.alliance_name || t("alliance.unknown")}
                     lastUpdate={data?.last_update || t("unknown")}
+                    hasToken={data?.has_token ?? false}
                     updateFn={updateAllianceContacts}
                     invalidateQueries={invalidateQueries}
                 />
@@ -152,6 +164,7 @@ export function CorporationHeader({ corporationId }: { corporationId: number }) 
                     entityId={corporationId}
                     name={data?.corporation.corporation_name || t("corporation.unknown")}
                     lastUpdate={data?.last_update || t("unknown")}
+                    hasToken={data?.has_token ?? false}
                     updateFn={updateCorporationContacts}
                     invalidateQueries={invalidateQueries}
                 />

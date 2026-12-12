@@ -38,6 +38,7 @@ export default function AlliancesSection() {
                                             name={token.alliance.alliance_name}
                                             entityId={token.alliance.alliance_id}
                                             entityType="Alliance"
+                                            hasToken={token.has_token}
                                         />
                                     </Col>
                                 ))

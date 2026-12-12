@@ -59,6 +59,13 @@ class TestUpdateAllianceContacts(TestCase):
         with self.assertRaises(ValueError):
             update_alliance_contacts(self.alliance.alliance_id)
 
+    def test_null_token(self):
+        self.token.token = None
+        self.token.save()
+
+        with self.assertRaises(ValueError):
+            update_alliance_contacts(self.alliance.alliance_id)
+
     @patch("aa_contacts.tasks.AllianceContactUpdater.get_labels_data")
     @patch("aa_contacts.tasks.AllianceContactUpdater.get_contacts_data")
     @patch("aa_contacts.tasks.group.delay")
@@ -347,6 +354,13 @@ class TestUpdateCorporationContacts(TestCase):
         mock_with_valid_tokens.return_value = CorporationToken.objects.all()
 
         self.token.delete()
+        with self.assertRaises(ValueError):
+            update_corporation_contacts(self.corporation.corporation_id)
+
+    def test_null_token(self):
+        self.token.token = None
+        self.token.save()
+
         with self.assertRaises(ValueError):
             update_corporation_contacts(self.corporation.corporation_id)
 

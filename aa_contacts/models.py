@@ -345,7 +345,9 @@ class Contact(models.Model):
 
 
 class ContactToken(models.Model):
-    token = models.ForeignKey(Token, on_delete=models.CASCADE, related_name="+")
+    token = models.ForeignKey(
+        Token, on_delete=models.SET_NULL, null=True, related_name="+"
+    )
 
     last_update = models.DateTimeField(default=timezone.now)
 

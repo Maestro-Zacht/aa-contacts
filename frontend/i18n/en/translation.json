@@ -79,6 +79,7 @@
     "word_other": "Server Links"
   },
   "standings": "Standings",
+  "token_missing": "Token missing: contacts may be outdated. Add a new token to resume updates.",
   "unknown": "Unknown",
   "update": "Update"
 }

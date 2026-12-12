@@ -272,12 +272,12 @@ export interface components {
              * Format: date-time
              */
             last_update: string;
+            /** Has Token */
+            has_token: boolean;
             alliance: components["schemas"]["EveAllianceSchema"];
         };
         /** EveAllianceSchema */
         EveAllianceSchema: {
-            /** Logo Url */
-            logo_url: string;
             /** Alliance Id */
             alliance_id: number;
             /**
@@ -285,6 +285,8 @@ export interface components {
              * @description Alliance's name
              */
             alliance_name: string;
+            /** Logo Url */
+            logo_url: string;
         };
         /**
          * Color
@@ -371,13 +373,12 @@ export interface components {
              * Format: date-time
              */
             last_update: string;
+            /** Has Token */
+            has_token: boolean;
             corporation: components["schemas"]["EveCorporationSchema"];
         };
         /** EveCorporationSchema */
         EveCorporationSchema: {
-            alliance?: components["schemas"]["EveAllianceSchema"] | null;
-            /** Logo Url */
-            logo_url: string;
             /** Corporation Id */
             corporation_id: number;
             /**
@@ -385,6 +386,9 @@ export interface components {
              * @description Corporation's name
              */
             corporation_name: string;
+            alliance?: components["schemas"]["EveAllianceSchema"] | null;
+            /** Logo Url */
+            logo_url: string;
         };
         /** UserPermissionsSchema */
         UserPermissionsSchema: {

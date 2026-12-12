@@ -263,6 +263,7 @@ export default function ContactTable({ entityType }: ContactTableProps) {
                                                     icon: 'search',
                                                     content: [
                                                         {
+                                                            // @ts-expect-error ColumnControl 2.x types dropdown `content` as the bare base config; remove when fixed upstream
                                                             extend: 'searchList',
                                                             orthogonal: 'filter',
                                                         },

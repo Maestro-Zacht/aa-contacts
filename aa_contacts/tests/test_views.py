@@ -144,6 +144,22 @@ class AddTokenTestMixin(_MixinBase):
             any("already being tracked" in m for m in self._messages(response))
         )
 
+    def test_add_token_reattaches_null_token(self):
+        user = self._member()
+        owner = self._owner(user)
+        existing = self.token_model.objects.create(
+            token=None, **{self.owner_type: owner}
+        )
+
+        response, mock_delay = self._post(user)
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(self._owned_count(owner), 1)
+        existing.refresh_from_db()
+        self.assertEqual(existing.token_id, self._token_pk(user))
+        mock_delay.assert_called_once_with(self._owner_id(owner))
+        self.assertTrue(any("now being tracked" in m for m in self._messages(response)))
+
     def test_add_token_without_manage_permission(self):
         user = self._member(manage=False)
         owner = self._owner(user)

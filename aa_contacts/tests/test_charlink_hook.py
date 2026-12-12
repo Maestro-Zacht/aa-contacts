@@ -84,6 +84,21 @@ class TestAllianceLogin(TestCase):
         )
 
     @mock.patch("aa_contacts.charlink_hook.update_alliance_contacts.delay")
+    def test_reattaches_null_token(self, mock_delay):
+        user = create_user_main(scopes=alliance_scopes)
+        token = user.token_set.first()
+        alliance = user.profile.main_character.alliance
+        existing = AllianceToken.objects.create(alliance=alliance, token=None)
+
+        _alliance_login(self.request, token)
+
+        self.assertEqual(AllianceToken.objects.filter(alliance=alliance).count(), 1)
+        existing.refresh_from_db()
+        self.assertEqual(existing.token, token)
+        mock_delay.assert_called_once_with(alliance.alliance_id)
+        self.assertEqual(_messages(self.request), [])
+
+    @mock.patch("aa_contacts.charlink_hook.update_alliance_contacts.delay")
     @mock.patch("aa_contacts.charlink_hook.EveAllianceInfo.objects.create_alliance")
     def test_creates_missing_alliance(self, mock_create, mock_delay):
         new_alliance = create_eve_alliance()
@@ -145,6 +160,23 @@ class TestCorporationLogin(TestCase):
         self.assertTrue(
             any("has a token already" in m for m in _messages(self.request))
         )
+
+    @mock.patch("aa_contacts.charlink_hook.update_corporation_contacts.delay")
+    def test_reattaches_null_token(self, mock_delay):
+        user = create_user_main(scopes=corporation_scopes)
+        token = user.token_set.first()
+        corporation = user.profile.main_character.corporation
+        existing = CorporationToken.objects.create(corporation=corporation, token=None)
+
+        _corporation_login(self.request, token)
+
+        self.assertEqual(
+            CorporationToken.objects.filter(corporation=corporation).count(), 1
+        )
+        existing.refresh_from_db()
+        self.assertEqual(existing.token, token)
+        mock_delay.assert_called_once_with(corporation.corporation_id)
+        self.assertEqual(_messages(self.request), [])
 
     @mock.patch("aa_contacts.charlink_hook.update_corporation_contacts.delay")
     @mock.patch(

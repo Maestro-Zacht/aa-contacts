@@ -48,13 +48,13 @@ def add_alliance_token(request: HttpRequest, token: Token) -> HttpResponseRedire
     except EveAllianceInfo.DoesNotExist:
         alliance = EveAllianceInfo.objects.create_alliance(char.alliance_id)
 
-    if AllianceToken.objects.filter(alliance=alliance).exists():
+    if AllianceToken.objects.filter(alliance=alliance, token__isnull=False).exists():
         messages.error(
             request, _("Alliance contacts for your alliance are already being tracked.")
         )
         return redirect("aa_contacts:index")
 
-    AllianceToken.objects.create(alliance=alliance, token=token)
+    AllianceToken.objects.update_or_create(alliance=alliance, defaults={"token": token})
     update_alliance_contacts.delay(alliance.alliance_id)
 
     messages.success(request, _("Alliance contacts are now being tracked."))
@@ -72,14 +72,18 @@ def add_corporation_token(request: HttpRequest, token: Token) -> HttpResponseRed
     except EveCorporationInfo.DoesNotExist:
         corporation = EveCorporationInfo.objects.create_corporation(char.corporation_id)
 
-    if CorporationToken.objects.filter(corporation=corporation).exists():
+    if CorporationToken.objects.filter(
+        corporation=corporation, token__isnull=False
+    ).exists():
         messages.error(
             request,
             _("Corporation contacts for your corporation are already being tracked."),
         )
         return redirect("aa_contacts:index")
 
-    CorporationToken.objects.create(corporation=corporation, token=token)
+    CorporationToken.objects.update_or_create(
+        corporation=corporation, defaults={"token": token}
+    )
     update_corporation_contacts.delay(corporation.corporation_id)
 
     messages.success(request, _("Corporation contacts are now being tracked."))

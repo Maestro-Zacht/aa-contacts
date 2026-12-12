@@ -37,6 +37,7 @@ export default function CorporationsSection() {
                                             name={token.corporation.corporation_name}
                                             entityId={token.corporation.corporation_id}
                                             entityType="Corporation"
+                                            hasToken={token.has_token}
                                         />
                                     </Col>
                                 ))

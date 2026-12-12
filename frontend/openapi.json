@@ -837,12 +837,17 @@
                         "title": "Last Update",
                         "type": "string"
                     },
+                    "has_token": {
+                        "title": "Has Token",
+                        "type": "boolean"
+                    },
                     "alliance": {
                         "$ref": "#/components/schemas/EveAllianceSchema"
                     }
                 },
                 "required": [
                     "last_update",
+                    "has_token",
                     "alliance"
                 ],
                 "title": "AllianceTokenSchema",
@@ -850,10 +855,6 @@
             },
             "EveAllianceSchema": {
                 "properties": {
-                    "logo_url": {
-                        "title": "Logo Url",
-                        "type": "string"
-                    },
                     "alliance_id": {
                         "title": "Alliance Id",
                         "type": "integer"
@@ -863,12 +864,16 @@
                         "maxLength": 254,
                         "title": "Alliance Name",
                         "type": "string"
+                    },
+                    "logo_url": {
+                        "title": "Logo Url",
+                        "type": "string"
                     }
                 },
                 "required": [
-                    "logo_url",
                     "alliance_id",
-                    "alliance_name"
+                    "alliance_name",
+                    "logo_url"
                 ],
                 "title": "EveAllianceSchema",
                 "type": "object"
@@ -1072,12 +1077,17 @@
                         "title": "Last Update",
                         "type": "string"
                     },
+                    "has_token": {
+                        "title": "Has Token",
+                        "type": "boolean"
+                    },
                     "corporation": {
                         "$ref": "#/components/schemas/EveCorporationSchema"
                     }
                 },
                 "required": [
                     "last_update",
+                    "has_token",
                     "corporation"
                 ],
                 "title": "CorporationTokenSchema",
@@ -1085,6 +1095,16 @@
             },
             "EveCorporationSchema": {
                 "properties": {
+                    "corporation_id": {
+                        "title": "Corporation Id",
+                        "type": "integer"
+                    },
+                    "corporation_name": {
+                        "description": "Corporation's name",
+                        "maxLength": 254,
+                        "title": "Corporation Name",
+                        "type": "string"
+                    },
                     "alliance": {
                         "anyOf": [
                             {
@@ -1098,22 +1118,12 @@
                     "logo_url": {
                         "title": "Logo Url",
                         "type": "string"
-                    },
-                    "corporation_id": {
-                        "title": "Corporation Id",
-                        "type": "integer"
-                    },
-                    "corporation_name": {
-                        "description": "Corporation's name",
-                        "maxLength": 254,
-                        "title": "Corporation Name",
-                        "type": "string"
                     }
                 },
                 "required": [
-                    "logo_url",
                     "corporation_id",
-                    "corporation_name"
+                    "corporation_name",
+                    "logo_url"
                 ],
                 "title": "EveCorporationSchema",
                 "type": "object"

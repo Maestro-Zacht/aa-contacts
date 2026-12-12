@@ -14,10 +14,12 @@ from django.test import SimpleTestCase, TestCase
 
 from aa_contacts.models import (
     AllianceContact,
+    AllianceToken,
     AnySchemeURLField,
     AnySchemeURLValidator,
     Contact,
     CorporationContact,
+    CorporationToken,
     StandingFilter,
 )
 from aa_contacts.tests.factories import (
@@ -726,6 +728,41 @@ class TestContactBasePermissionsNotImplemented(TestCase):
         ):
             with self.assertRaises(NotImplementedError):
                 method(user)
+
+
+class TestContactToken(TestCase):
+    CASES = (
+        (AllianceToken, "alliance"),
+        (CorporationToken, "corporation"),
+    )
+
+    @staticmethod
+    def _make(model, owner_type: str, user: User, *, has_token: bool = True):
+        return model.objects.create(
+            token=user.token_set.first() if has_token else None,
+            **{owner_type: getattr(user.profile.main_character, owner_type)},
+        )
+
+    def test_deleting_token_keeps_row(self):
+        for model, owner_type in self.CASES:
+            with self.subTest(model=model.__name__):
+                user = create_user_main()
+                contact_token = self._make(model, owner_type, user)
+
+                user.token_set.all().delete()
+
+                contact_token.refresh_from_db()
+                self.assertIsNone(contact_token.token)
+
+    def test_with_valid_tokens_excludes_null_token(self):
+        for model, owner_type in self.CASES:
+            with self.subTest(model=model.__name__):
+                valid = self._make(model, owner_type, create_user_main())
+                self._make(model, owner_type, create_user_main(), has_token=False)
+
+                self.assertQuerySetEqual(
+                    model.objects.with_valid_tokens(), [valid], ordered=False
+                )
 
 
 class TestAnySchemeURLValidator(SimpleTestCase):

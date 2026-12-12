@@ -8,7 +8,12 @@ from django.db.models import Manager
 from ninja import ModelSchema, Schema
 from pydantic import field_validator
 
-from aa_contacts.models import AnySchemeURLValidator, Contact, ContactServerLink
+from aa_contacts.models import (
+    AnySchemeURLValidator,
+    Contact,
+    ContactServerLink,
+    ContactToken,
+)
 
 if TYPE_CHECKING:
     from django.contrib.auth.models import User
@@ -50,6 +55,11 @@ class EveCorporationSchema(ModelSchema):
 
 class TokenSchema(Schema):
     last_update: datetime
+    has_token: bool
+
+    @staticmethod
+    def resolve_has_token(obj: ContactToken) -> bool:
+        return obj.token_id is not None
 
 
 class AllianceTokenSchema(TokenSchema):

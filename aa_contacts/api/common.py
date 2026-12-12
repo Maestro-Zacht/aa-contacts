@@ -62,12 +62,14 @@ def _is_member(user: User, cfg: ContactApiConfig, owner_id: int) -> bool:
     )
 
 
-def _has_contact_token(user: User, cfg: ContactApiConfig, owner_id: int) -> bool:
-    return (
-        cfg.token_model.visible_for(user)
-        .filter(**_owner_filter(cfg, owner_id))
-        .exists()
-    )
+def _contact_token_qs(
+    user: User, cfg: ContactApiConfig, owner_id: int
+) -> QuerySet[ContactToken]:
+    return cfg.token_model.visible_for(user).filter(**_owner_filter(cfg, owner_id))
+
+
+def _is_tracked(user: User, cfg: ContactApiConfig, owner_id: int) -> bool:
+    return _contact_token_qs(user, cfg, owner_id).exists()
 
 
 def list_contacts(
@@ -76,7 +78,7 @@ def list_contacts(
     if not _is_member(user, cfg, owner_id):
         return 403, None
 
-    if not _has_contact_token(user, cfg, owner_id):
+    if not _is_tracked(user, cfg, owner_id):
         return 404, None
 
     contacts = (
@@ -94,7 +96,7 @@ def update_contacts(
     if not _is_member(user, cfg, owner_id) or not user.has_perm(_manage_perm(cfg)):
         return 403, None
 
-    if not _has_contact_token(user, cfg, owner_id):
+    if not _contact_token_qs(user, cfg, owner_id).filter(token__isnull=False).exists():
         return 404, None
 
     cfg.update_task.delay(owner_id)
@@ -114,7 +116,7 @@ def edit_contact(
     ):
         return 403, None
 
-    if not _has_contact_token(user, cfg, owner_id):
+    if not _is_tracked(user, cfg, owner_id):
         return 404, None
 
     try:
@@ -136,7 +138,7 @@ def get_managed_contact(
     if not _is_member(user, cfg, owner_id) or not user.has_perm(_manage_perm(cfg)):
         return 403
 
-    if not _has_contact_token(user, cfg, owner_id):
+    if not _is_tracked(user, cfg, owner_id):
         return 404
 
     try:
@@ -205,7 +207,7 @@ def get_single_token(
         return 403, None
 
     try:
-        token = cfg.token_model.visible_for(user).get(**_owner_filter(cfg, owner_id))
+        token = _contact_token_qs(user, cfg, owner_id).get()
     except cfg.token_model.DoesNotExist:
         return 404, None
 

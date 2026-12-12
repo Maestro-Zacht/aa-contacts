@@ -60,9 +60,9 @@ class ContactApiTestMixin(_MixinBase):
     def _member(self, permissions: list[str] | None = None) -> User:
         return create_user_main(permissions=permissions or [])
 
-    def _make_token(self, user: User) -> ContactToken:
+    def _make_token(self, user: User, *, has_token: bool = True) -> ContactToken:
         return self.token_model.objects.create(
-            token=user.token_set.first(),
+            token=user.token_set.first() if has_token else None,
             **{self.owner_type: self._owner(user)},
         )
 
@@ -171,6 +171,20 @@ class ContactApiTestMixin(_MixinBase):
 
         self.assertEqual(response.status_code, 404)
 
+    def test_list_contacts_member_null_token(self):
+        user = self._member()
+        owner = self._owner(user)
+        self._make_token(user, has_token=False)
+        contact = self._make_contact(owner)
+
+        self.client.force_login(user)
+        response = self.client.get(self.contacts_url(self._owner_id(owner)))
+
+        self.assertEqual(response.status_code, 200)
+        body = response.json()
+        self.assertEqual(len(body), 1)
+        self.assertEqual(body[0]["id"], contact.pk)
+
     # == POST .../contacts/update =====================================
 
     def test_update_contacts_member_with_manage(self):
@@ -217,6 +231,19 @@ class ContactApiTestMixin(_MixinBase):
     def test_update_contacts_member_perm_without_token(self):
         user = self._member(permissions=[self.manage_perm])
         owner = self._owner(user)
+
+        self.client.force_login(user)
+        with mock.patch.object(self.update_task, "delay") as mock_delay:
+            mock_delay.return_value = None
+            response = self.client.post(self.update_url(self._owner_id(owner)))
+
+        self.assertEqual(response.status_code, 404)
+        mock_delay.assert_not_called()
+
+    def test_update_contacts_member_perm_null_token(self):
+        user = self._member(permissions=[self.manage_perm])
+        owner = self._owner(user)
+        self._make_token(user, has_token=False)
 
         self.client.force_login(user)
         with mock.patch.object(self.update_task, "delay") as mock_delay:
@@ -521,6 +548,24 @@ class ContactApiTestMixin(_MixinBase):
             body[0][self.owner_type][f"{self.owner_type}_id"],
             self._owner_id(owner),
         )
+        self.assertTrue(body[0]["has_token"])
+
+    def test_tokens_list_null_token(self):
+        user = self._member()
+        owner = self._owner(user)
+        self._make_token(user, has_token=False)
+
+        self.client.force_login(user)
+        response = self.client.get(self.tokens_url())
+
+        self.assertEqual(response.status_code, 200)
+        body = response.json()
+        self.assertEqual(len(body), 1)
+        self.assertEqual(
+            body[0][self.owner_type][f"{self.owner_type}_id"],
+            self._owner_id(owner),
+        )
+        self.assertFalse(body[0]["has_token"])
 
     def test_token_single_member(self):
         user = self._member()
@@ -531,6 +576,18 @@ class ContactApiTestMixin(_MixinBase):
         response = self.client.get(self.token_detail_url(self._owner_id(owner)))
 
         self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.json()["has_token"])
+
+    def test_token_single_null_token(self):
+        user = self._member()
+        owner = self._owner(user)
+        self._make_token(user, has_token=False)
+
+        self.client.force_login(user)
+        response = self.client.get(self.token_detail_url(self._owner_id(owner)))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(response.json()["has_token"])
 
     def test_token_single_non_member(self):
         member = self._member()

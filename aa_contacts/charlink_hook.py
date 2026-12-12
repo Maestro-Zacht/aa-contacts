@@ -30,13 +30,13 @@ def _alliance_login(request, token: Token):
     except EveAllianceInfo.DoesNotExist:
         alliance = EveAllianceInfo.objects.create_alliance(char.alliance_id)
 
-    if AllianceToken.objects.filter(alliance=alliance).exists():
+    if AllianceToken.objects.filter(alliance=alliance, token__isnull=False).exists():
         messages.error(
             request, _("%(alliance)s has a token already") % {"alliance": alliance}
         )
         raise AssertionError
 
-    AllianceToken.objects.create(alliance=alliance, token=token)
+    AllianceToken.objects.update_or_create(alliance=alliance, defaults={"token": token})
     update_alliance_contacts.delay(alliance.alliance_id)
 
 
@@ -48,14 +48,18 @@ def _corporation_login(request, token: Token):
     except EveCorporationInfo.DoesNotExist:
         corporation = EveCorporationInfo.objects.create_corporation(char.corporation_id)
 
-    if CorporationToken.objects.filter(corporation=corporation).exists():
+    if CorporationToken.objects.filter(
+        corporation=corporation, token__isnull=False
+    ).exists():
         messages.error(
             request,
             _("%(corporation)s has a token already") % {"corporation": corporation},
         )
         raise AssertionError
 
-    CorporationToken.objects.create(corporation=corporation, token=token)
+    CorporationToken.objects.update_or_create(
+        corporation=corporation, defaults={"token": token}
+    )
     update_corporation_contacts.delay(corporation.corporation_id)
 
 

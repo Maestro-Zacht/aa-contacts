@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, TypeAlias
+from typing import TYPE_CHECKING
 from unittest import mock
 
 from django.contrib.messages import get_messages
@@ -18,7 +18,7 @@ if TYPE_CHECKING:
     from allianceauth.eveonline.models import EveAllianceInfo, EveCorporationInfo
     from django.contrib.auth.models import User
 
-    Owner: TypeAlias = EveAllianceInfo | EveCorporationInfo
+    type Owner = EveAllianceInfo | EveCorporationInfo
 
     # During type checking the mixin is a TestCase so ``self.client`` and the
     # ``assert*`` helpers resolve; at runtime it stays a plain mixin (``object``)

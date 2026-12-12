@@ -1,5 +1,4 @@
-from datetime import datetime
-from datetime import timezone as dt_timezone
+from datetime import UTC, datetime
 from random import randint
 from typing import TYPE_CHECKING
 
@@ -155,7 +154,7 @@ class BaseContactUpdater:
                 entity_token.last_modified_labels = datetime.strptime(
                     labels_response.headers.get("Last-Modified"),
                     "%a, %d %b %Y %H:%M:%S GMT",
-                ).replace(tzinfo=dt_timezone.utc)
+                ).replace(tzinfo=UTC)
 
                 cls.get_labels_model().objects.filter(
                     **cls.get_entity_selector(entity),
@@ -181,7 +180,7 @@ class BaseContactUpdater:
                 entity_token.last_modified_contacts = datetime.strptime(
                     contacts_response.headers.get("Last-Modified"),
                     "%a, %d %b %Y %H:%M:%S GMT",
-                ).replace(tzinfo=dt_timezone.utc)
+                ).replace(tzinfo=UTC)
 
                 missing_contacts = (
                     cls.get_contacts_model()

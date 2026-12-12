@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import json
-from typing import TYPE_CHECKING, TypeAlias
+from typing import TYPE_CHECKING
 from unittest import mock
 
 from django.test import TestCase
@@ -27,7 +27,7 @@ if TYPE_CHECKING:
     from celery import Task
     from django.contrib.auth.models import User
 
-    Owner: TypeAlias = EveAllianceInfo | EveCorporationInfo
+    type Owner = EveAllianceInfo | EveCorporationInfo
 
     # During type checking the mixin is a TestCase so ``self.client`` and the
     # ``assert*`` helpers resolve; at runtime it stays a plain mixin (``object``)

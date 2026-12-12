@@ -1,0 +1,95 @@
+{
+  "alliance": {
+    "info": {
+      "loading": {
+        "error": ""
+      }
+    },
+    "loading": {
+      "error": ""
+    },
+    "token": {
+      "add": "",
+      "missing": ""
+    },
+    "unknown": "",
+    "word_one": "",
+    "word_few": "",
+    "word_many": "",
+    "word_other": ""
+  },
+  "cancel": "",
+  "close": "",
+  "contact": {
+    "for": "",
+    "loading": {
+      "error": ""
+    },
+    "save": {
+      "error": ""
+    },
+    "type": "",
+    "word_one": "",
+    "word_few": "",
+    "word_many": "",
+    "word_other": ""
+  },
+  "corporation": {
+    "info": {
+      "loading": {
+        "error": ""
+      }
+    },
+    "loading": {
+      "error": ""
+    },
+    "token": {
+      "add": "",
+      "missing": ""
+    },
+    "unknown": "",
+    "word_one": "",
+    "word_few": "",
+    "word_many": "",
+    "word_other": ""
+  },
+  "error": "",
+  "info": "",
+  "label": {
+    "word_one": "",
+    "word_few": "",
+    "word_many": "",
+    "word_other": ""
+  },
+  "last_updated": "",
+  "loading": "",
+  "notes": "",
+  "notes_edit": "",
+  "save": "",
+  "search": "",
+  "server_link": {
+    "add": "",
+    "color": "",
+    "create": "",
+    "delete": "",
+    "delete_confirm": "",
+    "edit": "",
+    "hide": "",
+    "name": "",
+    "password": "",
+    "reveal": "",
+    "save": {
+      "error": ""
+    },
+    "url": "",
+    "view": "",
+    "word_one": "",
+    "word_few": "",
+    "word_many": "",
+    "word_other": ""
+  },
+  "standings": "",
+  "token_missing": "",
+  "unknown": "",
+  "update": ""
+}

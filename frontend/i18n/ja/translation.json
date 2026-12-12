@@ -1,0 +1,80 @@
+{
+  "alliance": {
+    "info": {
+      "loading": {
+        "error": ""
+      }
+    },
+    "loading": {
+      "error": ""
+    },
+    "token": {
+      "add": "",
+      "missing": ""
+    },
+    "unknown": "",
+    "word_other": ""
+  },
+  "cancel": "",
+  "close": "",
+  "contact": {
+    "for": "",
+    "loading": {
+      "error": ""
+    },
+    "save": {
+      "error": ""
+    },
+    "type": "",
+    "word_other": ""
+  },
+  "corporation": {
+    "info": {
+      "loading": {
+        "error": ""
+      }
+    },
+    "loading": {
+      "error": ""
+    },
+    "token": {
+      "add": "",
+      "missing": ""
+    },
+    "unknown": "",
+    "word_other": ""
+  },
+  "error": "",
+  "info": "",
+  "label": {
+    "word_other": ""
+  },
+  "last_updated": "",
+  "loading": "",
+  "notes": "",
+  "notes_edit": "",
+  "save": "",
+  "search": "",
+  "server_link": {
+    "add": "",
+    "color": "",
+    "create": "",
+    "delete": "",
+    "delete_confirm": "",
+    "edit": "",
+    "hide": "",
+    "name": "",
+    "password": "",
+    "reveal": "",
+    "save": {
+      "error": ""
+    },
+    "url": "",
+    "view": "",
+    "word_other": ""
+  },
+  "standings": "",
+  "token_missing": "",
+  "unknown": "",
+  "update": ""
+}
